@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('title', __('Notifications'))
+@section('content')
+<div class="page-intro"><div><span class="section-label">{{ __('Account updates') }}</span><h2>{{ __('Stay in the loop.') }}</h2><p>{{ __('Payments, repairs, lease offers, and workspace alerts.') }}</p></div><form method="POST" action="{{ route('notifications.read') }}">@csrf<button class="btn btn-outline-secondary" type="submit">{{ __('Mark all as read') }}</button></form></div>
+@if($vapidKey)<div class="alert alert-primary d-flex justify-content-between align-items-center flex-wrap gap-3"><span>{{ __('Enable browser push alerts on this device.') }}</span><button class="btn btn-sm btn-primary" id="enablePush" data-vapid="{{ $vapidKey }}" type="button">{{ __('Enable push notifications') }}</button></div>@endif
+<section class="panel"><div class="action-list">@forelse($notifications as $notification)<div class="action-item"><span class="action-icon"><i class="bi bi-bell"></i></span><span class="action-copy"><strong>{{ $notification->title }}</strong><small>{{ $notification->body }} · {{ $notification->created_at->diffForHumans() }}</small></span>@if(!$notification->read_at)<span class="badge-status badge-new">{{ __('New') }}</span>@endif</div>@empty<div class="empty-state"><i class="bi bi-bell-slash"></i><h3>{{ __('No notifications') }}</h3><p>{{ __('Account updates will appear here.') }}</p></div>@endforelse</div></section><div class="mt-3">{{ $notifications->links() }}</div>
+@endsection

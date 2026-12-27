@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', __('Agreements'))
+@section('content')
+<div class="page-intro"><div><span class="section-label">{{ __('Leasing') }}</span><h2>{{ __('Agreements.') }}</h2><p>{{ __('Owner-editable lease content, two-party signatures, and downloadable completed records.') }}</p></div></div>
+<div class="panel record-list">@forelse($agreements as $agreement)<div class="record-row"><div class="record-primary"><strong>{{ $agreement->title }}</strong><small>{{ $agreement->lease->tenant->name }} · {{ $agreement->lease->unit->property->name }} {{ $agreement->lease->unit->unit_number }}</small></div><span class="record-meta">{{ $agreement->created_at->format('M j, Y') }}</span><span class="badge-status badge-{{ $agreement->status }}">{{ __(ucfirst(str_replace('_', ' ', $agreement->status))) }}</span><div class="record-actions"><a class="btn btn-sm btn-outline-secondary" href="{{ route('agreements.show', $agreement) }}">{{ __('Open')  }}</a>@if($agreement->signed_at && $agreement->owner_signed_at)<a class="btn btn-sm btn-outline-primary" href="{{ route('agreements.pdf', $agreement) }}">{{ __('PDF') }}</a>@endif</div></div>@empty<div class="empty-state"><p>{{ __('No agreements have been created.') }}</p></div>@endforelse</div>{{ $agreements->links() }}
+@endsection

@@ -1,0 +1,21 @@
+{
+  "name": "Smart Tenant — Property Management",
+  "short_name": "Smart Tenant",
+  "description": "Rent, leases, repairs, community and property operations in one installable app.",
+  "id": "/dashboard",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fa",
+  "theme_color": "#0064E6",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pay rent", "url": "/invoices", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Report a repair", "url": "/repairs/create", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My jobs", "url": "/repairs", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
